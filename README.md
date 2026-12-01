@@ -1,18 +1,18 @@
 # Osobní stránka – Horia Marin
 
-Jednoduchá osobní prezentace v čistém HTML a CSS vytvořená s důrazem na sémantiku, responzivitu a přístupnost podle WCAG 2.2 AA. Stránka obsahuje úvodní sekci, sekci O mně s tabulkou dovedností, přehled tří projektů a zájmů s obrázky a kontaktní údaje.
+Jednoduchá osobní stránka v HTML a CSS se sekcemi O mně, Projekty, Dovednosti a Kontakt.
 
-- **Nasazená stránka (GitHub Pages):** https://horiuka69.github.io/osobnistranka/
-- **Zpráva o přístupnosti (WCAG 2.2 AA):** [ACCESSIBILITY.md](ACCESSIBILITY.md)
+- Nasazená stránka: https://horiuka69.github.io/osobnistranka/
+- Zpráva o přístupnosti: [ACCESSIBILITY.md](ACCESSIBILITY.md)
 
 ## Media rules
 
 | Pravidlo | Větev | Co se mění a proč |
 | --- | --- | --- |
-| Šířka okna (`min-width`) | `feature/sirka` | Od 30em se navigace přeskupí ze sloupce do řádku a karty do dvou sloupců, od 48em je úvod vedle fotky a hlavička je lepivá, od 64em jsou tři karty vedle sebe, aby stránka fungovala od malého telefonu po široký monitor bez vodorovného posuvníku. |
-| Tmavý režim (`prefers-color-scheme`) | `feature/tmavy-rezim` | Při tmavém nastavení systému se přepnou CSS proměnné v `:root` na tmavé barvy a `color-scheme` (v CSS i v `<meta>`) přizpůsobí i posuvníky a formulářové prvky, aby stránka neoslňovala a text měl dál dostatečný kontrast. |
-| Vyšší kontrast (`prefers-contrast`) | `feature/vyssi-kontrast` | Při požadavku na vyšší kontrast má text černobílé barvy s kontrastem 21 : 1 (WCAG AAA), okraje jsou silnější, odkazy vždy podtržené a pozadí bez přechodů, aby byl obsah čitelný i pro lidi se slabším zrakem. |
-| Omezený pohyb (`prefers-reduced-motion`) | `feature/omezeny-pohyb` | Při omezeném pohybu se vypne animace vyjetí karet, přechody odkazů, tlačítka a karet, jejich posun při najetí i plynulé rolování, protože pohyb může lidem s vestibulárními poruchami způsobit nevolnost (změna při najetí zůstává vidět barvou okraje a podtržením). |
-| Průhlednost (`prefers-reduced-transparency`) | `feature/pruhlednost` | Při požadavku na omezení průhlednosti se poloprůhledné pozadí hlavičky a karet nahradí plnou barvou (`--surface-solid`) a vypne se `backdrop-filter`, aby prosvítající pozadí nerušilo čtení textu. |
-| Vynucené barvy (`forced-colors`) | `feature/vynucene-barvy` | V režimu vynucených barev mizí stíny (`box-shadow`), proto mají karty, tlačítko, hlavička, tabulka i skip link viditelné okraje a fokus pomocí `border` a `outline` v systémových barvách (`CanvasText`, `ButtonText`, `Highlight`), aby prvky zůstaly rozeznatelné. |
-| Kombinace (tmavý režim + vyšší kontrast) | `feature/vyssi-kontrast` | Když je zapnutý tmavý režim a zároveň vyšší kontrast, použije se bílý text na černém pozadí a světle modré odkazy (≥ 7 : 1), protože samotné pravidlo pro vyšší kontrast by tmavé schéma přepsalo na světlé. |
+| Šířka okna (`min-width`) | `feature/sirka` | Základ je pro nejmenší displej, od 40em jde navigace do řádku a karty do 2 sloupců, od 60em jsou 3 karty vedle sebe a lepivá hlavička, od 80em se rozšíří kontejner, aby se stránka nikde neposouvala do strany. |
+| Tmavý režim (`prefers-color-scheme`) | `feature/tmavy-rezim` | Při tmavém režimu se přepnou proměnné v `:root` na tmavé barvy a `color-scheme: light dark` v CSS i `<meta>` přizpůsobí posuvníky. |
+| Vyšší kontrast (`prefers-contrast`) | `feature/vyssi-kontrast` | Přepne text a pozadí na černobílý kontrast 21 : 1 (WCAG AAA), podtrhne odkazy, zesílí okraje a vypne přechod za textem. |
+| Omezený pohyb (`prefers-reduced-motion`) | `feature/omezeny-pohyb` | Vypne animaci karet, přechody odkazů i karet, jejich posun při najetí a plynulé rolování pro uživatele citlivé na pohyb. |
+| Průhlednost (`prefers-reduced-transparency`) | `feature/pruhlednost` | Poloprůhledné pozadí hlavičky, karet a tabulky nahradí plnou barvou a vypne `backdrop-filter`, aby pozadí nerušilo text. |
+| Vynucené barvy (`forced-colors`) | `feature/vynucene-barvy` | Zruší stíny a přidá viditelné okraje a fokus pomocí `border` a `outline` v systémových barvách (`CanvasText`, `Highlight`). |
+| Kombinace (tmavý režim + vyšší kontrast) | `feature/vyssi-kontrast` | Když je zapnutý tmavý režim i vyšší kontrast zároveň, použije bílý text na černém pozadí a světle modré odkazy, aby vyšší kontrast nepřepsal tmavé schéma na světlé. |

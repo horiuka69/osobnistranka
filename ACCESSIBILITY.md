@@ -1,121 +1,109 @@
-# Zpráva o přístupnosti (WCAG 2.2 AA)
+# Zpráva o přístupnosti
 
-Tato zpráva shrnuje testování přístupnosti osobní stránky [index.html](index.html) podle specifikace [WCAG 2.2](https://www.w3.org/TR/WCAG22/) na úrovni AA (všech 55 kritérií úrovně A a AA; kritérium 4.1.1 Parsing bylo ve WCAG 2.2 odstraněno).
+## Výsledky nástrojů
 
-## Jak bylo testováno
+| Nástroj | Před opravami | Po opravách |
+| --- | --- | --- |
+| Lighthouse (Accessibility) | 100 (1 varování: `label-content-name-mismatch`) | 100 (0 chyb, 0 varování) |
+| WAVE (Errors a Contrast Errors) | 0 Errors, 0 Contrast Errors (1 alert u `aria-label`) | 0 Errors, 0 Contrast Errors |
+| W3C validátor (validator.w3.org) | 0 chyb | 0 chyb, 0 varování |
+| Test klávesnicí | Lepivá hlavička na 640 px zakryla tlačítko při Shift+Tab | Celá stránka projde Tab / Shift+Tab / Enter, skip link funguje, fokus vždy viditelný |
 
-- **Lighthouse (Chrome DevTools, kategorie Accessibility):** po opravách skóre 100/100, 0 chyb a 0 varování.
-- **W3C validátor (validator.w3.org):** 0 chyb a 0 varování.
-- **Klávesnice:** průchod celou stránkou pomocí Tab, Shift+Tab a Enter, ověření skip linku i posouvání tabulky.
-- **Přiblížení a rozestupy:** šířky 320 px (400 % z 1280 px), 640 px (200 %) a 1280 px bez vodorovného posuvníku; test rozestupů textu dle kritéria 1.4.12.
-- **Media rules v Chrome DevTools (Rendering):** ověřena všechna povinná pravidla i jejich kombinace (tmavý režim + vyšší kontrast, tmavý režim + omezená průhlednost + omezený pohyb).
+## Nalezené problémy a jejich opravy
 
-## Nálezy a opravy
-
-### 1. Neshoda viditelného textu a přístupného jména loga (WCAG 2.5.3, A)
-- **Zjištění:** Lighthouse hlásil chybu `label-content-name-mismatch` u odkazu `<a href="#uvod" class="logo" aria-label="Horia Marin – zpět na úvod">HM</a>`. Viditelný text `HM` nebyl součástí `aria-label`.
-- **Oprava:** Viditelný text odkazu byl změněn na `Horia Marin` a zbytečný `aria-label` odstraněn.
-- **Commit:** `59612ff` (`a11y: sjednocen viditelný text a název odkazu v hlavičce`)
-
-### 2. Malá klikací plocha odkazů (WCAG 2.5.8, AA)
-- **Zjištění:** Při měření rozměrů prvků v DevTools mělo logo na šířce 320 px výšku jen 23 px a odkazy v sekci Kontakt měly výšku 18 px, tedy méně než minimum 24×24 CSS px.
-- **Oprava:** Přidán `padding`, `min-height` a mezery u loga, položek navigace i odkazů v kontaktech, takže všechny interaktivní prvky mají plochu alespoň 24×24 px (v praxi 28–48 px na výšku).
-- **Commit:** `e486c96` (`a11y: zvětšena klikací plocha odkazů na minimálně 24x24 px`)
-
-### 3. Lepivá hlavička zakrývala zaostřené prvky na úzkém displeji (WCAG 2.4.11, AA)
-- **Zjištění:** Při průchodu klávesnicí zpět (Shift+Tab) na šířce 640 px zakryla lepivá hlavička (`position: sticky`) tlačítko „Přejít na kontaktní údaje“ a na 320 px zabírala hlavička 159 px při `scroll-padding-top: 4rem` (64 px).
-- **Oprava:** Na menších displejích (`< 48em`) zůstává hlavička statická, lepivá je až od `48em` v jednom řádku; doplněno `scroll-padding-top: 6rem` na `html` a `scroll-margin-top: 6rem` na odkazech a sekcích. Zároveň byly odstraněny duplicitní `@media` bloky.
-- **Commit:** `8fa6caa` (`a11y: lepivá hlavička nezakrývá zaostřené prvky na úzkém displeji`)
-
-### 4. Nízký kontrast skip linku v tmavém režimu a okrajů prvků (WCAG 1.4.11, AA)
-- **Zjištění:** Skip link měl natvrdo tmavé pozadí `#1a1a1a`, které v tmavém režimu splývalo s pozadím `#121212`. Okraje karet a tabulky měly kontrast pod 3 : 1 (světlý `#d4d4d8` měl 1,5 : 1, tmavý `#52525b` měl 2,8 : 1).
-- **Oprava:** Skip link nyní používá `position: fixed`, barvy z proměnných `--accent` / `--accent-text` a výrazný okraj `--text`. Proměnná `--border` byla upravena na `#71717a` ve světlém (4,8 : 1) a `#9ca3af` v tmavém režimu (7,1 : 1).
-- **Commit:** `39e71c9` (`a11y: zvýšen kontrast skip linku v tmavém režimu a okrajů prvků`)
-
-## Novinky ve WCAG 2.2
-
-| Kritérium | Úroveň | Stav | Jak je splněno / proč se nevztahuje |
+| Problém | Jak jsem ho našel | Oprava (commit) | Kritérium WCAG |
 | --- | --- | --- | --- |
-| 2.4.11 Nezakryté zaměření (minimum) | AA | Splněno | Na úzkém displeji (`< 48em`) není hlavička lepivá; od `48em` má `position: sticky` a `scroll-padding-top: 6rem` + `scroll-margin-top: 6rem` brání zakrytí zaostřeného prvku. |
-| 2.5.7 Pohyby tažením | AA | Nevztahuje se | Stránka nepoužívá žádné prvky ovládané tažením (drag and drop). |
-| 2.5.8 Velikost cíle (minimum) | AA | Splněno | Všechny odkazy a tlačítka mají rozměry minimálně 24×24 CSS px (ověřeno v DevTools na 320 px i 1280 px). |
-| 3.2.6 Konzistentní nápověda | A | Nevztahuje se | Jde o jednostránkový web bez opakujícího se prvku nápovědy napříč sadou stránek (kontaktní údaje jsou v sekci Kontakt). |
-| 3.3.7 Opakované zadávání | A | Nevztahuje se | Na stránce není žádný formulář ani vícekrokové zadávání údajů. |
-| 3.3.8 Přístupné ověřování (minimum) | AA | Nevztahuje se | Stránka nevyžaduje přihlášení ani ověřování uživatele. |
+| Odkaz loga měl text „HM“, ale `aria-label` ho neobsahoval | Lighthouse (`label-content-name-mismatch`) | `59612ff` | 2.5.3 |
+| Logo na 320 px (23 px) a odkazy v kontaktech (18 px) byly menší než 24×24 px | DevTools (měření rozměrů) | `e486c96` | 2.5.8 |
+| Lepivá hlavička na 640 px zakryla zaostřený prvek při posunu zpět | Test klávesnicí (Shift+Tab) | `8fa6caa` | 2.4.11 |
+| Skip link splýval v tmavém režimu a okraje karet měly kontrast pod 3 : 1 | DevTools (emulace dark mode) | `39e71c9` | 1.4.11 |
 
-## Přehled kritérií WCAG 2.2 (úroveň A a AA)
+## Test media rules
 
-### 1. Vnímatelnost
+| Nastavení | Co jsem při emulaci viděl | V pořádku |
+| --- | --- | --- |
+| prefers-color-scheme: dark | Přeply se proměnné v `:root` na tmavé pozadí `#121212`, světlý text `#e8e8e8` a odkazy `#93c5fd`, posuvníky jsou tmavé | Ano |
+| prefers-contrast: more | Černobílý text (21 : 1, AAA), odkazy podtržené (`#0000b3`), silnější okraje, přechod pozadí vypnutý; v kombinaci s dark mode bílý text na černé | Ano |
+| prefers-reduced-motion: reduce | Animace karet, přechody odkazů a karet, posun při najetí i plynulé rolování jsou vypnuté | Ano |
+| prefers-reduced-transparency: reduce | Poloprůhledné pozadí hlavičky, karet a tabulky se změnilo na plnou barvu, `backdrop-filter: none` | Ano |
+| forced-colors: active | Karty, hlavička, tabulka a skip link mají viditelné okraje v systémové barvě `CanvasText`, fokus používá `Highlight` | Ano |
 
-| Kritérium | Úroveň | Stav | Zdůvodnění |
-| --- | --- | --- | --- |
-| 1.1.1 Netextový obsah | A | Splněno | Všechny informační obrázky projektů mají popisný atribut `alt`, dekorativní profilová ikona má `alt=""`. |
-| 1.2.1 Pouze zvuk a pouze video (předtočené) | A | Nevztahuje se | Stránka neobsahuje žádná zvuková ani video média. |
-| 1.2.2 Titulky (předtočené) | A | Nevztahuje se | Stránka neobsahuje žádná videa. |
-| 1.2.3 Zvukový popis nebo mediální alternativa (předtočené) | A | Nevztahuje se | Stránka neobsahuje žádná videa. |
-| 1.2.4 Titulky (živé vysílání) | AA | Nevztahuje se | Stránka neobsahuje živé vysílání. |
-| 1.2.5 Zvukový popis (předtočené) | AA | Nevztahuje se | Stránka neobsahuje žádná videa. |
-| 1.3.1 Informace a vztahy | A | Splněno | Použity sémantické landmarky (`header`, `nav`, `main`, `section`, `article`, `footer`), správná hierarchie nadpisů `h1`–`h3`, seznamy `ul` a tabulka s `caption`, `thead`, `tbody` a `th` se `scope`. |
-| 1.3.2 Smysluplné pořadí | A | Splněno | Pořadí prvků v DOM odpovídá vizuálnímu pořadí čtení na všech šířkách obrazovky. |
-| 1.3.3 Smyslové charakteristiky | A | Splněno | Žádný text neodkazuje na prvky pouze tvarem, barvou nebo polohou na obrazovce. |
-| 1.3.4 Orientace | AA | Splněno | Stránka neomezuje orientaci displeje, funguje na výšku i na šířku. |
-| 1.3.5 Určení účelu vstupu | AA | Nevztahuje se | Na stránce nejsou žádné formulářové vstupy pro osobní údaje. |
-| 1.4.1 Použití barvy | A | Splněno | Odkazy jsou odlišené podtržením (nejen barvou), aktivní prvek má viditelný `outline`. |
-| 1.4.2 Ovládání zvuku | A | Nevztahuje se | Stránka nepřehrává žádný zvuk. |
-| 1.4.3 Kontrast (minimum) | AA | Splněno | Ve světlém režimu text 17,4 : 1 a odkazy 6,7 : 1 (na přechodu ≥ 6 : 1), v tmavém text 15,3 : 1 a odkazy 10,4 : 1 (vše nad limitem 4,5 : 1). |
-| 1.4.4 Změna velikosti textu | AA | Splněno | Velikosti písma a mezer jsou v `rem`/`em`; při zvětšení na 200 % se obsah zalamuje bez ztráty textu. |
-| 1.4.5 Obrázky textu | AA | Splněno | Veškerý text na stránce je skutečný HTML text, ne obrázek textu. |
-| 1.4.10 Přeformátování (Reflow) | AA | Splněno | Při šířce 320 px (ekvivalent 400 % na 1280 px) nemá stránka vodorovný posuvník; tabulka se posouvá pouze ve svém vlastním obalu. |
-| 1.4.11 Kontrast netextových prvků | AA | Splněno | Rámeček fokusu (`#b45309` světlý 5,0 : 1, `#fbbf24` tmavý 11,5 : 1) i okraje karet a prvků (`#71717a` 4,8 : 1, `#9ca3af` 7,1 : 1) splňují ≥ 3 : 1. |
-| 1.4.12 Rozestupy textu | AA | Splněno | Otestováno v DevTools s `line-height: 1.5`, `letter-spacing: 0.12em`, `word-spacing: 0.16em` a `margin-bottom: 2em` u odstavců – nic se neořezává ani nepřekrývá. |
-| 1.4.13 Obsah při najetí myší nebo zaměření | AA | Nevztahuje se | Stránka nezobrazuje žádné tooltipy ani vyskakovací obsah při najetí myší nebo zaostření. |
+## Kritéria WCAG 2.2 úrovně A a AA
 
-### 2. Ovladatelnost
+Specifikace: https://www.w3.org/TR/WCAG22/
+Úrovně A a AA mají dohromady 55 kritérií (31 úrovně A a 24 úrovně AA). Kritérium 4.1.1 Parsing bylo ve verzi 2.2 odstraněno, proto v tabulce není.
 
-| Kritérium | Úroveň | Stav | Zdůvodnění |
-| --- | --- | --- | --- |
-| 2.1.1 Klávesnice | A | Splněno | Celou stránku lze projít a ovládat pouze klávesnicí (Tab, Shift+Tab, Enter, šipky v posuvném obalu tabulky). |
-| 2.1.2 Žádná past na klávesnici | A | Splněno | Fokus lze kdykoli posunout dál i zpět po všech prvcích stránky, žádný prvek ho nezachytává. |
-| 2.1.4 Zkratky s jedním znakem | A | Nevztahuje se | Stránka nedefinuje žádné vlastní klávesové zkratky. |
-| 2.2.1 Nastavitelné časování | A | Nevztahuje se | Stránka nemá žádné časové limity. |
-| 2.2.2 Pozastavení, zastavení, skrytí | A | Splněno | Jediná animace karet trvá 0,6 s (kratší než 5 s), neopakuje se a při `prefers-reduced-motion: reduce` se vypne. |
-| 2.3.1 Maximálně tři záblesky nebo pod prahovou hodnotou | A | Splněno | Na stránce nic nebliká. |
-| 2.4.1 Přeskočení bloků | A | Splněno | Na začátku `<body>` je funkční skip link „Přeskočit na hlavní obsah“ mířící na `<main id="obsah" tabindex="-1">`, plus sémantické landmarky. |
-| 2.4.2 Titulek stránky | A | Splněno | `<title>` má popisný text „Horia Marin – student SPŠE Ječná \| osobní stránka“. |
-| 2.4.3 Pořadí zaměření | A | Splněno | Pořadí fokusu kopíruje logickou strukturu dokumentu: skip link → navigace → úvod → tabulka → kontakt. |
-| 2.4.4 Účel odkazu (v kontextu) | A | Splněno | Každý odkaz dává smysl i samostatně (např. „Přejít na kontaktní údaje“, „Můj profil horiuka69 na GitHubu“, „Web SPŠE Ječná“). |
-| 2.4.5 Více způsobů | AA | Nevztahuje se | Web tvoří jediná stránka, ne sada více stránek; v rámci stránky lze přecházet přes navigaci i nadpisy sekcí. |
-| 2.4.6 Nadpisy a popisky | AA | Splněno | Každá sekce má jasný nadpis (`h1`, `h2`, `h3`) a tabulka má `caption` i hlavičky řádků a sloupců. |
-| 2.4.7 Viditelné zaměření | AA | Splněno | Pravidlo `:focus-visible` kreslí výrazný rámeček (`outline: 0.1875rem solid var(--focus)`) bez `outline: none`. |
-| 2.4.11 Nezakryté zaměření (minimum) | AA | Splněno | Hlavička je na úzkém displeji statická a na širším displeji `scroll-padding-top` a `scroll-margin-top` (6 rem) zabraňují zakrytí prvku s fokusem. |
-| 2.5.1 Gesta ukazatele | A | Nevztahuje se | Stránka nevyžaduje vícedotyková ani dráhová gesta. |
-| 2.5.2 Zrušení akce ukazatele | A | Splněno | Odkazy se aktivují standardně až při puštění tlačítka myši (`click`), nikoli při stisknutí. |
-| 2.5.3 Popisek v názvu | A | Splněno | Po opravě odkazu loga (`59612ff`) odpovídají přístupná jména všech odkazů jejich viditelnému textu. |
-| 2.5.4 Ovládání pohybem | A | Nevztahuje se | Stránka nevyužívá naklánění ani pohyb zařízení. |
-| 2.5.7 Pohyby tažením | AA | Nevztahuje se | Stránka neobsahuje žádné prvky ovládané tažením. |
-| 2.5.8 Velikost cíle (minimum) | AA | Splněno | Po opravě (`e486c96`) mají všechny klikací prvky plochu alespoň 24×24 CSS px. |
+### 1 Perceivable (vnímatelnost)
 
-### 3. Srozumitelnost
+| Kritérium | Název | Úroveň | Stav | Kde a jak / proč ne |
+| --- | --- | --- | --- | --- |
+| 1.1.1 | Non-text Content | A | Splněno | Obrázky u projektů mají popisný `alt`, dekorativní profilový obrázek má `alt=""`. |
+| 1.2.1 | Audio-only and Video-only (Prerecorded) | A | Nevztahuje se | Na stránce není žádný zvuk ani video. |
+| 1.2.2 | Captions (Prerecorded) | A | Nevztahuje se | Na stránce není žádné video. |
+| 1.2.3 | Audio Description or Media Alternative (Prerecorded) | A | Nevztahuje se | Na stránce není žádné video. |
+| 1.2.4 | Captions (Live) | AA | Nevztahuje se | Na stránce není živé vysílání. |
+| 1.2.5 | Audio Description (Prerecorded) | AA | Nevztahuje se | Na stránce není žádné video. |
+| 1.3.1 | Info and Relationships | A | Splněno | Sémantické tagy (`header`, `nav`, `main`, `section`, `article`, `address`, `footer`), nadpisy `h1`–`h3` bez přeskakování, tabulka má `caption`, `thead`, `tbody` a `th` se `scope`. |
+| 1.3.2 | Meaningful Sequence | A | Splněno | Pořadí prvků v HTML odpovídá vizuálnímu pořadí na mobilu i desktopu. |
+| 1.3.3 | Sensory Characteristics | A | Splněno | Text se neodkazuje na prvky jen podle barvy, tvaru nebo polohy. |
+| 1.3.4 | Orientation | AA | Splněno | Stránka neomezuje orientaci, funguje na výšku i na šířku. |
+| 1.3.5 | Identify Input Purpose | AA | Nevztahuje se | Stránka neobsahuje žádné formulářové pole. |
+| 1.4.1 | Use of Color | A | Splněno | Odkazy jsou podtržené (ne jen barevné), fokus má viditelný rámeček `outline`. |
+| 1.4.2 | Audio Control | A | Nevztahuje se | Na stránce se nepřehrává žádný zvuk. |
+| 1.4.3 | Contrast (Minimum) | AA | Splněno | Ve světlém i tmavém režimu je kontrast textu nad 13 : 1 a odkazů nad 6 : 1 (minimum je 4,5 : 1). |
+| 1.4.4 | Resize Text | AA | Splněno | Velikosti a mezery jsou v `rem`/`em`, při přiblížení na 200 % nic nezmizí ani se nepřekrývá. |
+| 1.4.5 | Images of Text | AA | Splněno | Veškerý text na stránce je běžný HTML text, ne obrázek textu. |
+| 1.4.10 | Reflow | AA | Splněno | Na šířce 320 px (400 % z 1280 px) nemá stránka vodorovný posuvník, tabulka se posouvá jen ve svém obalu. |
+| 1.4.11 | Non-text Contrast | AA | Splněno | Rámeček fokusu (5 : 1 světlý, 11,5 : 1 tmavý) i okraje karet a tabulky (4,8 : 1 světlý, 7 : 1 tmavý) jsou nad 3 : 1. |
+| 1.4.12 | Text Spacing | AA | Splněno | Otestováno v DevTools se zvětšeným `line-height`, `letter-spacing`, `word-spacing` a mezerou odstavců – nic se neořezává. |
+| 1.4.13 | Content on Hover or Focus | AA | Nevztahuje se | Stránka nemá tooltipy ani jiný vyskakovací obsah při najetí nebo zaměření. |
 
-| Kritérium | Úroveň | Stav | Zdůvodnění |
-| --- | --- | --- | --- |
-| 3.1.1 Jazyk stránky | A | Splněno | Na kořenovém prvku je nastaveno `<html lang="cs">`. |
-| 3.1.2 Jazyk částí | AA | Splněno | Text je celý v češtině; technické názvy a vlastní jména (HTML, CSS, JavaScript, Git, GitHub, Arduino) mají ve WCAG výjimku. |
-| 3.2.1 Při zaměření | A | Splněno | Přesun fokusu na libovolný prvek nevyvolává žádnou neočekávanou změnu kontextu ani přesměrování. |
-| 3.2.2 Při vstupu | A | Nevztahuje se | Stránka neobsahuje žádné formulářové prvky pro změnu nastavení nebo vstup. |
-| 3.2.3 Konzistentní navigace | AA | Nevztahuje se | Web má jedinou stránku; hlavní navigace je stabilně v `<header>`. |
-| 3.2.4 Konzistentní identifikace | AA | Splněno | Prvky se stejnou funkcí (navigační odkazy, karty projektů, externí odkazy) jsou označené i nastylované jednotně. |
-| 3.2.6 Konzistentní nápověda | A | Nevztahuje se | Jednostránkový web bez opakujícího se mechanismu nápovědy napříč sadou stránek. |
-| 3.3.1 Identifikace chyby | A | Nevztahuje se | Stránka neobsahuje formulář s validací vstupu. |
-| 3.3.2 Popisky nebo instrukce | A | Nevztahuje se | Stránka neobsahuje žádné formulářové vstupy. |
-| 3.3.3 Návrh opravy chyby | AA | Nevztahuje se | Stránka neobsahuje formulář s validací vstupu. |
-| 3.3.4 Prevence chyb (právní, finanční, datové) | AA | Nevztahuje se | Stránka neumožňuje odesílání dat ani transakce. |
-| 3.3.7 Opakované zadávání | A | Nevztahuje se | Stránka neobsahuje žádný proces zadávání údajů. |
-| 3.3.8 Přístupné ověřování (minimum) | AA | Nevztahuje se | Stránka nemá přihlašování ani ověřování uživatele. |
+### 2 Operable (ovladatelnost)
 
-### 4. Robustnost
+| Kritérium | Název | Úroveň | Stav | Kde a jak / proč ne |
+| --- | --- | --- | --- | --- |
+| 2.1.1 | Keyboard | A | Splněno | Všechny odkazy a posuvný obal tabulky jdou ovládat jen klávesnicí (Tab, Shift+Tab, Enter, šipky). |
+| 2.1.2 | No Keyboard Trap | A | Splněno | Fokus projde celou stránkou tam i zpět a nikde se nezasekne. |
+| 2.1.4 | Character Key Shortcuts | A | Nevztahuje se | Stránka nepoužívá žádné jednoznakové zkratky. |
+| 2.2.1 | Timing Adjustable | A | Nevztahuje se | Stránka nemá žádné časové limity. |
+| 2.2.2 | Pause, Stop, Hide | A | Splněno | Animace karet trvá 0,5 s, neopakuje se a při `prefers-reduced-motion: reduce` se vypne. |
+| 2.3.1 | Three Flashes or Below Threshold | A | Splněno | Na stránce nic nebliká. |
+| 2.4.1 | Bypass Blocks | A | Splněno | Na začátku stránky je funkční skip link „Přejít na obsah“ vedoucí na `<main id="obsah" tabindex="-1">`. |
+| 2.4.2 | Page Titled | A | Splněno | Dokument má `<title>Horia Marin – osobní stránka</title>`. |
+| 2.4.3 | Focus Order | A | Splněno | Pořadí fokusu jde logicky shora dolů: skip link, navigace, tabulka, kontakt. |
+| 2.4.4 | Link Purpose (In Context) | A | Splněno | Všechny odkazy dávají smysl samy o sobě (např. „Profil horiuka69 na GitHubu“, „SPŠE Ječná“). |
+| 2.4.5 | Multiple Ways | AA | Nevztahuje se | Jde o jednostránkový web, ne o sadu více stránek. |
+| 2.4.6 | Headings and Labels | AA | Splněno | Každá sekce má výstižný nadpis (`h1`–`h3`), tabulka má `caption` a hlavičky sloupců i řádků. |
+| 2.4.7 | Focus Visible | AA | Splněno | `:focus-visible` nastavuje výrazný `outline: 0.1875rem solid var(--focus)`, nikde není `outline: none`. |
+| 2.4.11 | Focus Not Obscured (Minimum) (nové) | AA | Splněno | Hlavička je lepivá až od `60em` a `scroll-padding-top` + `scroll-margin-top: 7rem` zajišťují, že nezakryje prvek se zaostřením. |
+| 2.5.1 | Pointer Gestures | A | Nevztahuje se | Stránka nevyžaduje vícedotyková ani jiná složitá gesta. |
+| 2.5.2 | Pointer Cancellation | A | Splněno | Odkazy se spouštějí standardně až při puštění tlačítka myši. |
+| 2.5.3 | Label in Name | A | Splněno | Viditelný text všech odkazů se shoduje s jejich přístupným jménem. |
+| 2.5.4 | Motion Actuation | A | Nevztahuje se | Stránka se neovládá nakláněním ani pohybem zařízení. |
+| 2.5.7 | Dragging Movements (nové) | AA | Nevztahuje se | Na stránce není žádný prvek ovládaný tažením. |
+| 2.5.8 | Target Size (Minimum) (nové) | AA | Splněno | Všechny odkazy v navigaci i kontaktech mají klikací plochu minimálně 24×24 CSS px. |
 
-| Kritérium | Úroveň | Stav | Zdůvodnění |
-| --- | --- | --- | --- |
-| 4.1.2 Název, role, hodnota | A | Splněno | Použity výhradně nativní HTML prvky (`a`, `nav`, `table`, `th`), posuvný obal tabulky má `role="region"` a `aria-labelledby`; W3C validátor i Lighthouse hlásí 0 chyb. |
-| 4.1.3 Stavové zprávy | AA | Nevztahuje se | Stránka nemění svůj obsah dynamicky a nezobrazuje stavové hlášky. |
+### 3 Understandable (srozumitelnost)
+
+| Kritérium | Název | Úroveň | Stav | Kde a jak / proč ne |
+| --- | --- | --- | --- | --- |
+| 3.1.1 | Language of Page | A | Splněno | Na elementu `html` je atribut `lang="cs"`. |
+| 3.1.2 | Language of Parts | AA | Splněno | Stránka je v češtině; technické pojmy a vlastní názvy (HTML, CSS, JavaScript, Git, GitHub, Arduino) mají ve WCAG výjimku. |
+| 3.2.1 | On Focus | A | Splněno | Zaměření prvku klávesnicí nevyvolá žádnou neočekávanou změnu. |
+| 3.2.2 | On Input | A | Nevztahuje se | Na stránce nejsou žádné formulářové vstupy. |
+| 3.2.3 | Consistent Navigation | AA | Nevztahuje se | Web má jedinou stránku, navigace je stále na stejném místě v hlavičce. |
+| 3.2.4 | Consistent Identification | AA | Splněno | Prvky se stejnou funkcí (navigace, karty, odkazy) mají stejný vzhled i označení. |
+| 3.2.6 | Consistent Help (nové) | A | Nevztahuje se | Jednostránkový web bez nápovědy opakující se na více stránkách. |
+| 3.3.1 | Error Identification | A | Nevztahuje se | Na stránce není formulář. |
+| 3.3.2 | Labels or Instructions | A | Nevztahuje se | Na stránce není formulář. |
+| 3.3.3 | Error Suggestion | AA | Nevztahuje se | Na stránce není formulář. |
+| 3.3.4 | Error Prevention (Legal, Financial, Data) | AA | Nevztahuje se | Stránka neodesílá žádná data ani transakce. |
+| 3.3.7 | Redundant Entry (nové) | A | Nevztahuje se | Na stránce není vícekrokové zadávání údajů. |
+| 3.3.8 | Accessible Authentication (Minimum) (nové) | AA | Nevztahuje se | Stránka nemá přihlašování. |
+
+### 4 Robust (robustnost)
+
+| Kritérium | Název | Úroveň | Stav | Kde a jak / proč ne |
+| --- | --- | --- | --- | --- |
+| 4.1.2 | Name, Role, Value | A | Splněno | Použity nativní HTML prvky (`a`, `nav`, `table`, `th`), posuvný obal tabulky má `role="region"` a `aria-labelledby`. |
+| 4.1.3 | Status Messages | AA | Nevztahuje se | Stránka dynamicky nezobrazuje žádné stavové hlášky. |
