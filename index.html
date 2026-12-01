@@ -1,136 +1,133 @@
 <!DOCTYPE html>
 <html lang="cs">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="light dark">
-    <title>Horia Marin – student SPŠE Ječná | osobní stránka</title>
-    <meta name="description" content="Osobní stránka Horii Marina – o mně, dovednosti, projekty a kontakt.">
-    <link rel="stylesheet" href="style/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Horia Marin – osobní stránka</title>
+  <link rel="stylesheet" href="style/style.css">
 </head>
-
 <body>
-    <a href="#obsah" class="skip-link">Přeskočit na hlavní obsah</a>
+  <a class="skip-link" href="#obsah">Přejít na obsah</a>
 
-    <header>
-        <nav aria-label="Hlavní navigace">
-            <a href="#uvod" class="logo">Horia Marin</a>
-            <ul>
-                <li><a href="#o-mne">O mně</a></li>
-                <li><a href="#projekty">Projekty a zájmy</a></li>
-                <li><a href="#kontakt">Kontakt</a></li>
-            </ul>
-        </nav>
-    </header>
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <h1>Horia Marin</h1>
+        <!-- ZMENIT: napis vlastni kratkou vetu o sobe -->
+        <p>Student SPŠE Ječná, baví mě programování a tvorba webů.</p>
+      </div>
+      <nav aria-label="Hlavní navigace">
+        <ul>
+          <li><a href="#o-mne">O mně</a></li>
+          <li><a href="#projekty">Projekty</a></li>
+          <li><a href="#dovednosti">Dovednosti</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-    <main id="obsah" tabindex="-1">
+  <main id="obsah" tabindex="-1">
 
-        <section id="uvod" class="hero" aria-labelledby="nadpis-uvod">
-            <img src="img/profil.svg" alt="" class="profil" width="160" height="160">
-            <h1 id="nadpis-uvod">Ahoj, jsem <span>Horia Marin</span></h1>
-            <p>Student SPŠE Ječná, který rád programuje a tvoří věci pro web.</p>
-            <a href="#kontakt" class="btn">Přejít na kontaktní údaje</a>
-        </section>
+    <section id="o-mne" class="card" aria-labelledby="o-mne-nadpis">
+      <h2 id="o-mne-nadpis">O mně</h2>
+      <div class="o-mne-obsah">
+        <!-- ZMENIT: nahrad img/profil.svg svoji fotkou (nahraj ji do slozky img/) a do alt napis popis fotky (pokud zustane jen ilustracni ikona, nech alt prazdny) -->
+        <img src="img/profil.svg" alt="" class="profil" width="160" height="160">
+        <!-- ZMENIT: prepis tento odstavec podle sebe (skola, zajmy, co te bavi) -->
+        <p>
+          Studuji na Střední průmyslové škole elektrotechnické Ječná v Praze.
+          Baví mě programování, tvorba webových stránek a elektronika.
+          Ve volném čase zkouším nové věci v HTML, CSS a JavaScriptu a dělám menší vlastní projekty.
+        </p>
+      </div>
+    </section>
 
-        <section id="o-mne" aria-labelledby="nadpis-o-mne">
-            <h2 id="nadpis-o-mne">O mně</h2>
-            <p>
-                Studuji na Střední průmyslové škole elektrotechnické Ječná v Praze.
-                Baví mě programování, tvorba webových stránek a všechno, co se dá
-                rozebrat a znovu poskládat. Ve volném čase se učím nové technologie
-                a pracuji na vlastních menších projektech.
-            </p>
-            <ul class="dovednosti" aria-label="Hlavní dovednosti">
-                <li>HTML &amp; CSS</li>
-                <li>JavaScript</li>
-                <li>Java</li>
-                <li>Git</li>
-                <li>Elektronika</li>
-            </ul>
+    <section id="projekty" aria-labelledby="projekty-nadpis">
+      <h2 id="projekty-nadpis">Projekty</h2>
+      <div class="projekty-grid">
+        <!-- ZMENIT: projekt 1 - nahrad obrazek (v img/), popis v alt, nadpis h3 a kratky popis -->
+        <article class="card">
+          <img src="img/web.svg" alt="Ikona notebooku symbolizující tvorbu webových stránek" width="400" height="250">
+          <h3>Osobní web</h3>
+          <p>Jednoduchá osobní stránka napsaná v čistém HTML a CSS se zaměřením na přístupnost a responzivitu.</p>
+        </article>
 
-            <div class="tabulka-obal" tabindex="0" role="region" aria-labelledby="popis-tabulky">
-                <table class="tabulka">
-                    <caption id="popis-tabulky">Přehled mých dovedností</caption>
-                    <thead>
-                        <tr>
-                            <th scope="col">Dovednost</th>
-                            <th scope="col">Úroveň</th>
-                            <th scope="col">Zkušenosti</th>
-                            <th scope="col">Kde jsem ji použil</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <th scope="row">HTML &amp; CSS</th>
-                            <td>Pokročilý</td>
-                            <td>3 roky</td>
-                            <td>Osobní web, školní projekty</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">JavaScript</th>
-                            <td>Středně pokročilý</td>
-                            <td>2 roky</td>
-                            <td>Interaktivní stránky, jednoduché hry</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Java</th>
-                            <td>Středně pokročilý</td>
-                            <td>2 roky</td>
-                            <td>Školní výuka, konzolové aplikace</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Git</th>
-                            <td>Začátečník</td>
-                            <td>1 rok</td>
-                            <td>Správa verzí projektů</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Elektronika</th>
-                            <td>Středně pokročilý</td>
-                            <td>2 roky</td>
-                            <td>Projekty s Arduinem</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
+        <!-- ZMENIT: projekt 2 - nahrad obrazek (v img/), popis v alt, nadpis h3 a kratky popis -->
+        <article class="card">
+          <img src="img/hardware.svg" alt="Ikona elektrické zástrčky symbolizující projekty s elektronikou" width="400" height="250">
+          <h3>Arduino projekty</h3>
+          <p>Menší zapojení s Arduinem, čidly a LED pásky, na kterých si zkouším základy elektroniky.</p>
+        </article>
 
-        <section id="projekty" aria-labelledby="nadpis-projekty">
-            <h2 id="nadpis-projekty">Projekty a zájmy</h2>
-            <div class="karty">
-                <article class="karta">
-                    <img src="img/web.svg" alt="Ikona notebooku na modrém pozadí symbolizující tvorbu webů" width="400" height="250">
-                    <h3>Tvorba webů</h3>
-                    <p>Navrhuji a kóduji jednoduché webové stránky v HTML, CSS a JavaScriptu – včetně této.</p>
-                </article>
-                <article class="karta">
-                    <img src="img/hardware.svg" alt="Ikona elektrické zástrčky na zeleném pozadí symbolizující elektroniku" width="400" height="250">
-                    <h3>Elektronika</h3>
-                    <p>Stavím malé projekty s Arduinem – senzory, LED pásky a jednoduchou automatizaci.</p>
-                </article>
-                <article class="karta">
-                    <img src="img/hry.svg" alt="Ikona herního ovladače na růžovooranžovém pozadí symbolizující hry" width="400" height="250">
-                    <h3>Hry</h3>
-                    <p>Rád hraji počítačové hry a zkouším si naprogramovat vlastní jednoduché hry.</p>
-                </article>
-            </div>
-        </section>
+        <!-- ZMENIT: projekt 3 - nahrad obrazek (v img/), popis v alt, nadpis h3 a kratky popis -->
+        <article class="card">
+          <img src="img/hry.svg" alt="Ikona herního ovladače symbolizující zájem o hry" width="400" height="250">
+          <h3>Jednoduché hry</h3>
+          <p>Ve volném čase hraji hry a zkouším si napsat vlastní malé prohlížečové minihry v JavaScriptu.</p>
+        </article>
+      </div>
+    </section>
 
-        <section id="kontakt" aria-labelledby="nadpis-kontakt">
-            <h2 id="nadpis-kontakt">Kontakt</h2>
-            <p>Máte dotaz nebo nápad na spolupráci? Ozvěte se mi.</p>
-            <ul class="kontakty">
-                <li>E-mail: <a href="mailto:marin@spsejecna.cz">marin@spsejecna.cz</a></li>
-                <li>GitHub: <a href="https://github.com/horiuka69">Můj profil horiuka69 na GitHubu</a></li>
-                <li>Škola: <a href="https://www.spsejecna.cz/">Web SPŠE Ječná</a> (Ječná 30, Praha 2)</li>
-            </ul>
-        </section>
-    </main>
+    <section id="dovednosti" aria-labelledby="dovednosti-nadpis">
+      <h2 id="dovednosti-nadpis">Dovednosti</h2>
+      <div class="tabulka-obal" tabindex="0" role="region" aria-labelledby="tabulka-popis">
+        <!-- ZMENIT: uprav radky tabulky podle svych skutecnych dovednosti a urovni -->
+        <table>
+          <caption id="tabulka-popis">Přehled mých dovedností</caption>
+          <thead>
+            <tr>
+              <th scope="col">Dovednost</th>
+              <th scope="col">Úroveň</th>
+              <th scope="col">Zkušenosti</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">HTML a CSS</th>
+              <td>Pokročilý</td>
+              <td>Osobní web, školní úkoly</td>
+            </tr>
+            <tr>
+              <th scope="row">JavaScript</th>
+              <td>Středně pokročilý</td>
+              <td>Základy interaktivity a minihry</td>
+            </tr>
+            <tr>
+              <th scope="row">Java</th>
+              <td>Středně pokročilý</td>
+              <td>Školní výuka, konzolové aplikace</td>
+            </tr>
+            <tr>
+              <th scope="row">Git a GitHub</th>
+              <td>Základy</td>
+              <td>Větve, pull requesty, GitHub Pages</td>
+            </tr>
+            <tr>
+              <th scope="row">Elektronika</th>
+              <td>Základy</td>
+              <td>Jednoduchá zapojení s Arduinem</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-    <footer>
-        <p>&copy; 2026 Horia Marin</p>
-    </footer>
+    <section id="kontakt" class="card" aria-labelledby="kontakt-nadpis">
+      <h2 id="kontakt-nadpis">Kontakt</h2>
+      <!-- ZMENIT: zkontroluj e-mail a pripadne dopln nebo uprav dalsi odkazy -->
+      <address>
+        <p>E-mail: <a href="mailto:marin@spsejecna.cz">marin@spsejecna.cz</a></p>
+        <p>GitHub: <a href="https://github.com/horiuka69">Profil horiuka69 na GitHubu</a></p>
+        <p>Škola: <a href="https://www.spsejecna.cz/">SPŠE Ječná</a>, Praha</p>
+      </address>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Horia Marin</p>
+  </footer>
 </body>
-
 </html>
